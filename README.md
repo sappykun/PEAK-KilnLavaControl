@@ -1,117 +1,17 @@
-# Spawn Pool Control
+# Kiln Lava Control
 
-This mod provides a very powerful way of modifying Peak's spawn pools.  It supports all modded items and _should be_ resilient to game updates, including new biomes, items, and potential spawn pools.
-
-Meant to replace tony4twenty's PEAK Luggage/Nature items.  Still in early alpha; please file an issue or contact me directly if something doesn't work.
+This mod provides a few configuration values to change the speed and delay of the Kiln lava. Host only; changes are synced to clients, even if the mod is not installed.
 
 ## Configuration
 
-This mod only contains one config option:
+`KilnLavaEnabled` - Enables the plugin. Default is `true`, otherwise you might as well not have the plugin installed.
 
-`ConfigName = something`
+`KilnLavaWaitTime` - Time to wait in seconds once the campfire is lit. Default is `90` seconds. The vanilla game's default is 180 (3 minutes).
 
-This will load a JSON file from `BepinEx/configs/SpawnPoolControl/something.json`, which will dictate how items are spawned.
+`KilnLavaSpeedMultiplier` - Speed multiplier of the lava. Default is `2` times the speed. Goes up to 10, but 2x speed is already extremely hard, and I don't think it's possible to outclimb 3x speed.
 
-<details>
-  <summary>Click to see an example of a config file</summary>
+`KilnLavaUpdateRate` - Seconds between syncs to other clients. Default is `0.1`, or 10 times per second.  Going lower than this will make the lava rise smoother, but may cause lag in larger lobbies.  0.1 worked well and didn't cause any noticable lag in a 12 player lobby. The vanilla default is one update every 15 seconds.
 
-```
-{
-  "clear_default_weights": true,
-  "force_allow_duplicates": true,
-  "items": {
-    "Energy Drink": {
-      "LuggageBeach": 100,
-      "LuggageJungle": 100,
-      "LuggageTundra": 100,
-      "LuggageCaldera": 100,
-      "LuggageMesa": 100,
-      "LuggageRoots": 100,
-      "LuggageCursed": 100,
-      "LuggageClimber": 100,
-      "RespawnCoffin": 100,
-      "BerryBushBeach": 100,
-      "BerryBushJungle": 100,
-      "JungleVine": 100,
-      "SpikyVine": 100,
-      "CoconutTree": 100,
-      "WillowTreeJungle": 100,
-      "NestEgg": 100,
-      "Cactus": 100,
-      "Redwood": 100,
-      "Campfire": 100
-    },
-    "Napberry": {
-      "SpawnControl_Vine": 1
-      "SpawnControl_MushroomCluster": 1
-    },
-    "Megaphone": {
-      "LuggageBeach": 20,
-      "SpawnControl_Vine": 9,
-      "SpawnControl_MushroomCluster": 9
-    }
-  },
-  "replacements": {
-    "BingBong": "AncientIdol",
-    "Shell Big": "Dynamite"
-  }
-}
-```
+## TODO
 
-`clear_default_weights` dictates whether or not we should override the default items in any given spawn pool. Set this to `true` if you want to do an "X items only" run, or `false` if you just want to add a specific item to a spawn pool.
-
-`force_allow_duplicates` dictates if duplicates are allowed in small/big luggages (not Explorer or Ancient lugagges). You should set this to `true` if you don't have a lot of items in a given pool.
-
-`items` is a dictionary of item names with the given pool and the associated weight. Note that the numbers are weights, not percentages - if you have two items with 100 weight each, then they will have a 50/50 chance of spawning.
-
-`replacements` is a dictionary of single items to replace with another item. This only applies for items spawned via a SingleItemSpawner - see below.
-
-In this particular example:
-- we're overriding the default pools, so only the specified items will spawn
-- we're allowing duplicates since the pools have few items. If we set this to false, most luggages would spawn Airline Food (item ID 0).
-- Energy Drink will spawn in every item pool.
-- The Megaphone will have a 1/6 chance of spawning in Shore (since 100 + 20 = 120, and 20/120 = 1/6), and a 90% chance of spawning on Vines and in mushroom clusters.
-- The Napberry will have a 10% chance of spawning on Vines and in mushroom clusters.
-- The Bing Bong item at the start of the game will be replaced by the Ancient Idol.
-- The pink conch shells on Shore will be replaced by dynamite, which explodes if you get near.
-
-</details>
-
-Whenever you launch the game, the mod will generate `_reference.json` in the above folder. It is a raw dump of all items and their respective spawn pools. This will include any modded items.
-You generally will have to launch the game once to generate the file, find the IDs of whichever items you want to tweak, then construct your own custom file.
-Any changes to the file will be overwritten on startup.
-
-This plugin has some special pools that trigger different codepaths due to how the game generates these items:
-
-- `SpawnControl_MushroomCluster`
-- `SpawnControl_Vine`
-
-MushroomCluster pools spawn items in random locations in groups of 2-4, or groups of 1 in Roots. All items in the group are the same type.
-Vine pools spawn items on vines in Tropics and Roots.
-
-These pools do not have any effect when modified in-game despite having seemingly valid entries:
-
- - `JungleVine`
- - `LuggageAncient`
- - `GuidebookPageBeach`
- - `GuidebookPageTropics`
- - `GuidebookPageAlpine`
- - `MushroomCluster`
-
-Some items in the game are controlled by a SingleItemSpawner object. These items include, but aren't limited to:
-
-- remedy shroom/shelf fungus/magic beans
-- item spawns on beach (airplane crash stuff, shells)
-- backpacks
-- dynamite/scorpion spawns
-
-Currently I've only implemented replacing these items directly, no weights. To do that, just add values to the replacements section of the JSON file in this format:
-
-```
-  "replacements": {
-    "BingBong": "AncientIdol",
-    "Shell Big": "Dynamite"
-  }
-```
-
-This will replace the Bing Bong plush at the crash site with the Ancient Idol, and the conch shells littered around the beach with dynamite.
+Maybe inverse the update rate so instead of "seconds per update", it's "updates per second".
