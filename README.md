@@ -4,8 +4,6 @@ This mod provides a few configuration values to change the speed and delay of th
 
 ## Configuration
 
-`KilnLavaEnabled` - Enables the plugin. Default is `true`, otherwise you might as well not have the plugin installed.
-
 `KilnLavaWaitTime` - Time to wait in seconds once the campfire is lit. Default is `90` seconds. The vanilla game's default is 180 (3 minutes).
 
 `KilnLavaSpeedMultiplier` - Speed multiplier of the lava. Default is `2` times the speed. Goes up to 10, but 2x speed is already extremely hard, and I don't think it's possible to outclimb 3x speed.
