@@ -1,29 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Reflection.Emit;
-using BepInEx;
+﻿using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
 using Photon.Pun;
-using pworld.Scripts.Extensions;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI.Extensions;
-using Zorro.Core;
 
-
-[BepInPlugin("KilnLavaControl", "Kiln Lava Control", "1.0.0")]
+[BepInPlugin("KilnLavaControl", "Kiln Lava Control", "1.1.0")]
 public partial class Plugin : BaseUnityPlugin
 {
 	internal static ManualLogSource? Log;
-	internal static ConfigEntry<bool>? KilnLavaEnabled;
 	internal static ConfigEntry<float>? KilnLavaWaitTime;
 	internal static ConfigEntry<float>? KilnLavaSpeedMultiplier;
 	internal static ConfigEntry<float>? KilnLavaUpdateRate;
-	//internal static bool
 
 	private void Awake()
 	{
@@ -32,7 +20,6 @@ public partial class Plugin : BaseUnityPlugin
 		Log = Logger;
 		Log?.LogInfo("Plugin KilnLavaControl is loaded!");
 
-		KilnLavaEnabled = Config.Bind("Kiln Lava", "KilnLavaEnabled", true, "If enabled, Kiln lava will start sooner and rise faster.");
         KilnLavaWaitTime = Config.Bind("Kiln Lava", "KilnLavaWaitTime", 90.0f, new ConfigDescription(
 			"How long the lava waits when the Kiln loads before starting to rise.",
 			new AcceptableValueRange<float>(0.0f, 3600.0f)
@@ -52,7 +39,7 @@ public partial class Plugin : BaseUnityPlugin
 	{
 		internal static void Postfix(LavaRising __instance)
 		{
-			if (KilnLavaEnabled is { Value: false } || !PhotonNetwork.IsMasterClient)
+			if (!PhotonNetwork.IsMasterClient)
 				return;
 
 			if (KilnLavaWaitTime != null)
