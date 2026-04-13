@@ -2,7 +2,7 @@
   "namespace": "sappykun",
   "name": "KilnLavaControl",
   "description": "Control the speed and delay of the Kiln lava.",
-  "version_number": "1.1.0",
+  "version_number": "1.2.0",
   "dependencies": [
     "BepInEx-BepInExPack_PEAK-5.4.2403"
   ],
