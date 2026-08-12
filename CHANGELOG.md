@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.0
+- Modified the refresh rate RPC call due to changes with the Citadel update
+- Added separate multipliers and delay times for Kiln, the Citadel rising fog, and Nadir's souls
+
 ## 1.2.0
 - Changed multiplier logic to use the actual amount we moved rather than some weird division with a magic value
 - KilnLavaSpeedMultiplier now goes from -10.0 to 10.0
